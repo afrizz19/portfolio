@@ -1,30 +1,32 @@
-import SplashCursor from './components/SplashCursor';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import TechStack from './components/TechStack';
 import Projects from './components/Projects';
+import TechStack from './components/TechStack';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
   return (
-    <>
-      <SplashCursor />
-      <div className="min-h-screen bg-black text-white overflow-x-hidden">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#0a0b0e] text-[#f3f4f6]">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
           <About />
-          <TechStack />
           <Projects />
+          <TechStack />
           <Certificates />
           <Contact />
         </main>
         <Footer />
       </div>
-    </>
+    </MotionConfig>
   );
 }
 

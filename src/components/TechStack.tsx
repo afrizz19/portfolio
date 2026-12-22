@@ -1,90 +1,111 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import TrueFocus from './TrueFocus';
-
-
+import type { ReactNode } from 'react';
+import { FaWindows } from 'react-icons/fa';
 import {
-    SiHtml5,
-    SiCss3,
-    SiJavascript,
-    SiTypescript,
-    SiReact,
-    SiVite,
-    SiNextdotjs,
-    SiTailwindcss,
-    SiPython,
-    SiMysql,
-    SiNodedotjs,
-    SiApache,
-    SiNginx,
-    SiDocker
+  SiAndroid,
+  SiCss3,
+  SiDiscord,
+  SiDocker,
+  SiElectron,
+  SiGit,
+  SiGithubactions,
+  SiGnubash,
+  SiGradle,
+  SiHtml5,
+  SiJavascript,
+  SiJetpackcompose,
+  SiKotlin,
+  SiLinux,
+  SiMysql,
+  SiNextdotjs,
+  SiNginx,
+  SiNodedotjs,
+  SiPython,
+  SiReact,
+  SiRust,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
 } from 'react-icons/si';
+import { TECH_GROUPS } from '../data/portfolio';
 
-const TechStack = () => {
-    const ref = useRef(null);
-    const isInView = useInView(ref); // Animation repeats every time in view
-
-    const techItems = [
-        { name: 'HTML', icon: <SiHtml5 />, color: 'text-orange-500' },
-        { name: 'CSS', icon: <SiCss3 />, color: 'text-blue-500' },
-        { name: 'JAVASCRIPT', icon: <SiJavascript />, color: 'text-yellow-400' },
-        { name: 'TYPESCRIPT', icon: <SiTypescript />, color: 'text-blue-600' },
-        { name: 'REACT', icon: <SiReact />, color: 'text-cyan-400' },
-        { name: 'VITE', icon: <SiVite />, color: 'text-purple-500' },
-        { name: 'NEXT JS', icon: <SiNextdotjs />, color: 'text-white' },
-        { name: 'TAILWIND CSS', icon: <SiTailwindcss />, color: 'text-cyan-500' },
-        { name: 'PYTHON', icon: <SiPython />, color: 'text-blue-500' },
-        { name: 'MYSQL', icon: <SiMysql />, color: 'text-blue-600' },
-        { name: 'NODE JS', icon: <SiNodedotjs />, color: 'text-green-500' },
-        { name: 'APACHE', icon: <SiApache />, color: 'text-red-500' },
-        { name: 'NGINX', icon: <SiNginx />, color: 'text-green-600' },
-        { name: 'DOCKER', icon: <SiDocker />, color: 'text-blue-500' },
-    ];
-
-    return (
-        <section id="tech" className="py-20 px-4">
-            <div className="max-w-6xl mx-auto">
-
-                <motion.div
-                    ref={ref}
-                    initial={{ opacity: 0, y: 100 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
-                    transition={{ duration: 0.8 }}
-                    className=" text-center"
-                >
-                    <TrueFocus
-                        sentence="Tech Stack"
-                        manualMode={false}
-                        blurAmount={5}
-                        borderColor="blue"
-                        animationDuration={2}
-                        pauseBetweenAnimations={1}
-                    />
-
-
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6">
-                        {techItems.map((tech, index) => (
-                            <motion.div
-                                key={tech.name}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="mt-12 flex flex-col items-center p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors duration-200 group"
-                            >
-                                <span className={`text-4xl mb-2 group-hover:scale-110 transition-transform duration-200 ${tech.color}`}>
-                                    {tech.icon}
-                                </span>
-                                <span className="text-sm font-figtree font-light text-center">
-                                    {tech.name}
-                                </span>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-            </div>
-        </section>
-    );
+const ICON_MAP: Record<string, ReactNode> = {
+  rust: <SiRust aria-hidden="true" className="h-4 w-4" />,
+  kotlin: <SiKotlin aria-hidden="true" className="h-4 w-4" />,
+  typescript: <SiTypescript aria-hidden="true" className="h-4 w-4" />,
+  javascript: <SiJavascript aria-hidden="true" className="h-4 w-4" />,
+  python: <SiPython aria-hidden="true" className="h-4 w-4" />,
+  html5: <SiHtml5 aria-hidden="true" className="h-4 w-4" />,
+  css3: <SiCss3 aria-hidden="true" className="h-4 w-4" />,
+  react: <SiReact aria-hidden="true" className="h-4 w-4" />,
+  nextjs: <SiNextdotjs aria-hidden="true" className="h-4 w-4" />,
+  tailwindcss: <SiTailwindcss aria-hidden="true" className="h-4 w-4" />,
+  vite: <SiVite aria-hidden="true" className="h-4 w-4" />,
+  nodejs: <SiNodedotjs aria-hidden="true" className="h-4 w-4" />,
+  mysql: <SiMysql aria-hidden="true" className="h-4 w-4" />,
+  android: <SiAndroid aria-hidden="true" className="h-4 w-4" />,
+  compose: <SiJetpackcompose aria-hidden="true" className="h-4 w-4" />,
+  gradle: <SiGradle aria-hidden="true" className="h-4 w-4" />,
+  electron: <SiElectron aria-hidden="true" className="h-4 w-4" />,
+  windows: <FaWindows aria-hidden="true" className="h-4 w-4" />,
+  docker: <SiDocker aria-hidden="true" className="h-4 w-4" />,
+  nginx: <SiNginx aria-hidden="true" className="h-4 w-4" />,
+  linux: <SiLinux aria-hidden="true" className="h-4 w-4" />,
+  bash: <SiGnubash aria-hidden="true" className="h-4 w-4" />,
+  git: <SiGit aria-hidden="true" className="h-4 w-4" />,
+  githubactions: <SiGithubactions aria-hidden="true" className="h-4 w-4" />,
+  discord: <SiDiscord aria-hidden="true" className="h-4 w-4" />,
 };
 
-export default TechStack; 
+const TechStack = () => {
+  return (
+    <section
+      id="stack"
+      aria-labelledby="stack-heading"
+      className="border-t border-[#272b36] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div>
+          <p className="font-mono text-xs font-medium text-[#e8a838]">03</p>
+          <h2
+            id="stack-heading"
+            className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f3f4f6] sm:text-4xl"
+          >
+            Tech Stack
+          </h2>
+          <p className="mt-3 max-w-xl text-sm text-[#a1a8b8] sm:text-base">
+            Languages, frameworks, and tools used across my current repositories.
+          </p>
+        </div>
+
+        <div className="mt-10 divide-y divide-[#272b36] border-y border-[#272b36]">
+          {TECH_GROUPS.map((group) => (
+            <div
+              key={group.category}
+              className="grid grid-cols-1 gap-5 py-7 md:grid-cols-12 md:items-start md:gap-8"
+            >
+              <div className="md:col-span-4">
+                <h3 className="font-display text-lg font-semibold text-[#f3f4f6]">
+                  {group.category}
+                </h3>
+                <p className="mt-1 text-sm text-[#a1a8b8]">{group.description}</p>
+              </div>
+              <ul className="flex flex-wrap gap-2.5 md:col-span-8">
+                {group.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="inline-flex items-center gap-2 rounded-md border border-[#272b36] bg-[#12141a] px-3.5 py-2 text-sm font-medium text-[#f3f4f6] transition-colors hover:border-[#e8a838]/70"
+                  >
+                    <span className="text-[#e8a838]">{ICON_MAP[item.iconKey]}</span>
+                    <span>{item.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TechStack;

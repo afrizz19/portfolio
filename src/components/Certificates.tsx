@@ -1,116 +1,169 @@
-import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { MdClose } from 'react-icons/md';
 import { PiCertificate } from 'react-icons/pi';
+import { CERTIFICATES, type CertificateItem } from '../data/portfolio';
+import { assetUrl } from '../utils/asset';
 
 const Certificates = () => {
-    const [previewImg, setPreviewImg] = useState<string | null>(null);
+  const [selected, setSelected] = useState<CertificateItem | null>(null);
+  const [imageState, setImageState] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-    const certificates = [
-        {
-            name: 'Dicoding Python',
-            description: 'Python Programming Certification',
-            imgUrl: '/certificates/python.png',
-            icon: <PiCertificate />
-        },
-        {
-            name: 'Javacripst Freecodecamp',
-            description: 'JavaScript Algorithms and Data Structures',
-            imgUrl: '/certificates/javascripts.png',
-            icon: <PiCertificate />
-        },
-        {
-            name: 'Responsive Web Design Freecodecamp',
-            description: 'Responsive Web Design Certification',
-            imgUrl: '/certificates/freecodecamp.png',
-            icon: <PiCertificate />
-        },
-        {
-            name: 'Networking Basic Cisco',
-            description: 'Cisco Networking Fundamentals',
-            imgUrl: '/certificates/networkbasic.png',
-            icon: <PiCertificate />
-        },
-        {
-            name: 'Networking Device Cisco',
-            description: 'Cisco Device Configuration',
-            imgUrl: '/certificates/networkdevice.png',
-            icon: <PiCertificate />
-        }
-    ];
+  const openCertificate = (cert: CertificateItem, trigger: HTMLButtonElement) => {
+    lastTriggerRef.current = trigger;
+    setImageState('loading');
+    setSelected(cert);
+  };
 
-    const handleCertificateClick = (imgUrl: string) => {
-        setPreviewImg(imgUrl);
+  const closeModal = () => {
+    setSelected(null);
+  };
+
+  useEffect(() => {
+    if (!selected) {
+      lastTriggerRef.current?.focus();
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
     };
 
-    const closeModal = () => setPreviewImg(null);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selected]);
 
-    return (
-        <>
-            <section id="certificates" className="py-20 px-4">
-                <div className="max-w-6xl mx-auto">
-                    <motion.div
-                        initial={{ opacity: 0, y: 100 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center mb-16"
-                    >
-                        <h2 className="text-4xl md:text-5xl font-poppins font-bold">
-                            Certificates
-                        </h2>
-                    </motion.div>
+  return (
+    <>
+      <section
+        id="certificates"
+        aria-labelledby="certificates-heading"
+        className="border-t border-[#272b36] py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div>
+            <p className="font-mono text-xs font-medium text-[#e8a838]">04</p>
+            <h2
+              id="certificates-heading"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f3f4f6] sm:text-4xl"
+            >
+              Certificates
+            </h2>
+            <p className="mt-3 max-w-xl text-sm text-[#a1a8b8] sm:text-base">
+              Verified completions from Dicoding, freeCodeCamp, and Cisco Networking Academy. Select
+              any entry to preview the certificate image.
+            </p>
+          </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {certificates.map((cert) => (
-                            <div
-                                key={cert.name}
-                                onClick={() => handleCertificateClick(cert.imgUrl)}
-                                className="p-6 rounded-lg bg-white/5 hover:bg-white/10 transition-all duration-200 cursor-pointer group border border-white/10 hover:border-white/20"
-                            >
-                                <div className="flex items-center space-x-4 mb-4">
-                                    <span className="text-3xl text-yellow-400 group-hover:scale-110 transition-transform duration-200">
-                                        {cert.icon}
-                                    </span>
-                                    <div>
-                                        <h3 className="text-xl font-poppins font-bold group-hover:text-yellow-400 transition-colors duration-200">
-                                            {cert.name}
-                                        </h3>
-                                        <p className="text-sm font-figtree font-light text-gray-400">
-                                            {cert.description}
-                                        </p>
-                                    </div>
-                                </div>
-                                <p className="text-sm font-figtree font-light text-gray-300">
-                                    Click to view certificate
-                                </p>
-                            </div>
-                        ))}
-                    </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {CERTIFICATES.map((cert) => (
+              <button
+                key={cert.id}
+                type="button"
+                onClick={(event) => openCertificate(cert, event.currentTarget)}
+                className="group flex min-h-44 flex-col justify-between rounded-lg border border-[#61697c]/80 bg-[#12141a] p-6 text-left transition-colors hover:border-[#e8a838] hover:bg-[#181b23]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="font-mono text-xs font-medium text-[#e8a838]">
+                      {cert.issuer}
+                    </span>
+                    <PiCertificate
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 text-[#a1a8b8] transition-colors group-hover:text-[#e8a838]"
+                    />
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-[#f3f4f6] group-hover:text-[#f3f4f6]">
+                    {cert.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#a1a8b8]">{cert.description}</p>
                 </div>
-            </section>
 
-            {/* Image Preview Modal */}
-            {previewImg && (
-                <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-lg p-4 max-w-4xl w-full max-h-[90vh] overflow-hidden relative">
-                        <button
-                            onClick={closeModal}
-                            className="absolute top-2 right-2 text-black text-2xl hover:text-gray-600 z-10"
-                        >
-                            &times;
-                        </button>
-                        <div className="overflow-auto max-h-[calc(90vh-2rem)] flex items-center justify-center">
-                            <img
-                                src={previewImg}
-                                alt="Certificate Preview"
-                                className="w-full h-auto max-h-[80vh] object-contain rounded"
-                            />
-                        </div>
-                    </div>
+                <span className="mt-5 inline-flex text-sm font-medium text-[#e8a838] underline decoration-[#e8a838]/40 underline-offset-4 group-hover:decoration-[#e8a838]">
+                  View certificate
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {selected && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cert-modal-title"
+          onClick={closeModal}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0b0e]/90 p-4 sm:p-6"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="flex max-h-[90svh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#272b36] bg-[#12141a]"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#272b36] px-5 py-4">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-[#e8a838]">{selected.issuer}</p>
+                <h3
+                  id="cert-modal-title"
+                  className="mt-1 font-display text-lg font-bold text-[#f3f4f6] sm:text-xl"
+                >
+                  {selected.name}
+                </h3>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeModal}
+                aria-label="Close certificate preview"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#61697c] bg-[#0a0b0e] text-[#f3f4f6] transition-colors hover:border-[#e8a838] hover:text-[#e8a838]"
+              >
+                <MdClose aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="relative flex min-h-64 flex-1 items-center justify-center overflow-auto bg-[#0a0b0e] p-4 sm:p-6">
+              {imageState === 'loading' && (
+                <p className="absolute text-sm text-[#a1a8b8]">Loading certificate image...</p>
+              )}
+
+              {imageState === 'error' ? (
+                <div className="max-w-md text-center">
+                  <p className="text-base font-medium text-[#f3f4f6]">
+                    Could not load this certificate image.
+                  </p>
+                  <p className="mt-2 text-sm text-[#a1a8b8]">
+                    Close the dialog and try again, or open the file directly from the repository.
+                  </p>
                 </div>
-            )}
-        </>
-    );
+              ) : (
+                <img
+                  src={assetUrl(selected.image.path)}
+                  width={selected.image.width}
+                  height={selected.image.height}
+                  alt={selected.image.alt}
+                  onLoad={() => setImageState('loaded')}
+                  onError={() => setImageState('error')}
+                  className={`max-h-[72svh] w-auto rounded object-contain transition-opacity ${
+                    imageState === 'loaded' ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 };
 
-export default Certificates; 
+export default Certificates;

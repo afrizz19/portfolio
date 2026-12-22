@@ -1,41 +1,58 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import ScrollReveal from './ScrollReveal';
-import { useRef } from 'react';
+import { DOMAINS, PROFILE } from '../data/portfolio';
 
 const About = () => {
-    const ref = useRef(null);
-    const isInView = useInView(ref); // Animation repeats every time in view
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="border-t border-[#272b36] py-16 sm:py-24"
+    >
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="lg:col-span-4">
+          <p className="font-mono text-xs font-medium text-[#e8a838]">01</p>
+          <h2
+            id="about-heading"
+            className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f3f4f6] sm:text-4xl"
+          >
+            About
+          </h2>
+          <p className="mt-3 text-sm text-[#a1a8b8]">
+            {PROFILE.fullName}
+            <br />
+            {PROFILE.role}, {PROFILE.location}
+          </p>
+        </div>
 
-    return (
-        <section id="about" className="py-20 px-4">
-            <div className="max-w-6xl mx-auto text-center">
-                <motion.div
-                    ref={ref}
-                    initial={{ opacity: 0, y: 100 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center"
-                >
-                    <h2 className="text-4xl md:text-5xl font-poppins font-bold mb-12">
-                        About Me
-                    </h2>
-                </motion.div>
+        <div className="lg:col-span-8">
+          <div className="space-y-4 text-base leading-relaxed text-[#f3f4f6]/90 sm:text-lg">
+            <p>
+              I like building practical tools I actually run on my own phone and laptop. That
+              started with web apps and Discord bots, then pushed into Windows desktop overlays,
+              Android SystemUI hooks, and Rust cores bridged into Kotlin.
+            </p>
+            <p className="text-[#a1a8b8]">
+              Most of my recent work sits around two areas: real-time synced lyrics across Android
+              and Windows, and fast offline utilities that keep permissions and runtime overhead
+              small. I am open to collaborating on open-source repositories and full-stack web
+              projects.
+            </p>
+          </div>
 
-                <ScrollReveal
-                    baseOpacity={0.5}
-                    enableBlur={true}
-                    baseRotation={4}
-                    blurStrength={2}
-                    textClassName='text-center text-sm sm:text-lg md:text-xl font-poppins font-extralight font-weight-200 font-thin leading-relaxed max-w-245 mx-auto'
-                >
-                    I am a student and i create this project just for fun cuz why not? i am still enjoy this long holiday. this project maybe a created by someone has no idea what is he doing cause he dont know what is he doing. this person is lazy and not have any ideas coming on his brain. if you see this please do not share it to other people i think thats it enjoy the f*ck is this i dont know what is this portofolio.
-                </ScrollReveal>
-
-
-            </div>
-        </section>
-    );
+          <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 border-t border-[#272b36] pt-8 sm:grid-cols-2">
+            {DOMAINS.map((domain) => (
+              <div key={domain.title} className="min-w-0">
+                <h3 className="font-display text-lg font-semibold text-[#f3f4f6]">
+                  {domain.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#a1a8b8]">{domain.description}</p>
+                <p className="mt-3 font-mono text-xs text-[#e8a838]">{domain.stack}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
-export default About; 
+export default About;

@@ -1,280 +1,68 @@
 # Afrizz Portfolio
 
-A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS. Features smooth animations, interactive components, and a professional design to showcase your skills and projects.
+Personal developer portfolio built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion. Deployed automatically to GitHub Pages.
 
-![Portfolio Preview](https://img.shields.io/badge/React-19.1.0-blue?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue?logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC?logo=tailwind-css)
-![Vite](https://img.shields.io/badge/Vite-7.0.3-646CFF?logo=vite)
+Live site: [https://afrizz19.github.io/portfolio/](https://afrizz19.github.io/portfolio/)
 
-## ✨ Features
+## Highlights
 
-- **Modern Design** - Clean, professional layout with smooth animations
-- **Responsive** - Fully responsive design that works on all devices
-- **Interactive Components** - Engaging animations and hover effects
-- **TypeScript** - Type-safe development with better code quality
-- **Tailwind CSS** - Utility-first CSS framework for rapid styling
-- **Framer Motion** - Smooth animations and transitions
-- **GSAP** - Advanced animation library for complex effects
-- **React Icons** - Beautiful icon library
-- **Custom Animations** - SplitText, Typewriter, ScrollReveal, and TrueFocus components
-- **Docker Ready** - Easy deployment with Docker and nginx
-- **HTTPS Support** - Production-ready with SSL/TLS encryption
+- **Flagship and featured projects**: Docs View, Status Bar Lyric, Spicetify for Android, Taskbar Lyrics, Lyrics On Wallpaper, Money Tracker, Lyrics Visualizer, and MALAZ-BOTT.
+- **Category filtering**: Filter projects across Android, Desktop, and Web with live counts.
+- **Accessible media and certificate previews**: Pause/Play control for animated GIFs (honoring `prefers-reduced-motion`) and a keyboard-accessible lightbox for all five certificates (Dicoding, freeCodeCamp, Cisco Networking Academy).
+- **Direct contact controls**: `mailto:` action, copy-to-clipboard buttons for email and Discord handle, and links to GitHub, LinkedIn, Instagram, Threads, and Saweria.
+- **GitHub Pages ready**: Configured with `base: '/portfolio/'` and automated deployment via `.github/workflows/deploy.yml`.
 
-## 🚀 Live Demo
+## Local Development
 
-Visit the live portfolio: afrizz.my.id
-
-## 🛠️ Tech Stack
-
-### Frontend Technologies
-- **Frontend Framework**: React 19.1.0
-- **Language**: TypeScript 5.8.3
-- **Styling**: Tailwind CSS 4.1.11
-- **Build Tool**: Vite 7.0.3
-- **Animations**: Framer Motion 12.23.0, GSAP 3.13.0
-- **Icons**: React Icons 5.5.0
-
-### Backend & DevOps
-- **Runtime**: Node.js
-- **Database**: MySQL
-- **Web Server**: Apache, Nginx
-- **Containerization**: Docker
-- **Deployment**: Docker Compose
-
-### Programming Languages
-- **Frontend**: HTML5, CSS3, JavaScript, TypeScript
-- **Backend**: Python, Node.js
-
-## 📦 Installation
-
-### Prerequisites
-
-- Node.js (v20.19+ or v22.12+)
-- npm or yarn
-
-### Local Development
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/ucupp19/portfolio.git
-   cd portfolio
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to `http://localhost:5173`
-
-### Production Build
-
-1. **Build the application**
-   ```bash
-   npm run build
-   ```
-
-2. **Preview the production build**
-   ```bash
-   npm run start
-   ```
-
-## 🐳 Docker Deployment
-
-For production deployment with Docker and HTTPS support, see the [Deployment Guide](README-DEPLOYMENT.md).
-
-### Quick Docker Setup
+Prerequisites: Node.js 20.19+ (or 22 LTS) and npm.
 
 ```bash
-# Build and run with Docker Compose
-docker-compose up --build -d
-
-# View logs
-docker-compose logs -f
-
-# Stop the application
-docker-compose down
+git clone https://github.com/afrizz19/portfolio.git
+cd portfolio
+npm ci
+npm run dev
 ```
 
-## 📁 Project Structure
+Build and preview the production bundle:
 
+```bash
+npm run lint
+npm run build
+npm run preview
 ```
+
+## Deployment
+
+### GitHub Pages (default)
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` and deploys it to GitHub Pages at `https://afrizz19.github.io/portfolio/`.
+
+To use a custom domain instead, change `base` in `vite.config.ts` to `'/'`, add a `public/CNAME` file containing your domain, and update DNS records accordingly.
+
+### Docker (optional)
+
+Existing Docker and Nginx configuration files (`Dockerfile`, `docker-compose.yml`, `nginx.conf`, `deploy.sh`, `setup-ssl.sh`) remain available. See [README-DEPLOYMENT.md](README-DEPLOYMENT.md) for VPS setup notes.
+
+## Structure
+
+```text
 portfolio/
-├── public/                 # Static assets
-│   ├── certificates/      # Certificate images
-│   │   ├── python.png
-│   │   ├── javascripts.png
-│   │   ├── freecodecamp.png
-│   │   ├── networkingbasic.png
-│   │   └── networkingdevice.png
-│   └── projects/         # Project screenshots
-│       ├── LyricsVisualizer.png
-│       ├── LyricsAM.png
-│       └── DiscordBot.png
+├── .github/workflows/deploy.yml   # GitHub Pages workflow
+├── public/
+│   ├── certificates/              # Certificate images
+│   ├── favicon_io/                # Favicons and web manifest
+│   └── projects/                  # Verified project screenshots and GIF
 ├── src/
-│   ├── components/       # React components
-│   │   ├── About.tsx
-│   │   ├── AnimatedContent.tsx
-│   │   ├── Certificates.tsx
-│   │   ├── Contact.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── Projects.tsx
-│   │   ├── ScrollReveal.tsx
-│   │   ├── SplashCursor.tsx
-│   │   ├── SplitText.tsx
-│   │   ├── TechStack.tsx
-│   │   ├── TrueFocus.tsx
-│   │   └── Typewriter.tsx
-│   ├── App.tsx           # Main application component
-│   ├── main.tsx          # Application entry point
-│   └── index.css         # Global styles
-├── Dockerfile            # Docker configuration
-├── docker-compose.yml    # Docker Compose setup
-├── nginx.conf           # Nginx configuration
-└── package.json         # Dependencies and scripts
+│   ├── components/                # Section components
+│   ├── data/portfolio.ts          # Profile, projects, tech stack, certificates, links
+│   ├── utils/asset.ts             # Base-aware public asset helper
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+└── vite.config.ts
 ```
 
-## 🎯 Featured Projects
+## License
 
-### 1. Lyrics Visualizer
-A web application that visualizes song lyrics with dynamic animations and effects. Built with modern web technologies to create an immersive music experience.
-
-**GitHub**: [lyrics-visualizer](https://github.com/ucupp19/lyrics-visualizer)
-
-### 2. Lyrics Music AM
-A comprehensive music application that displays synchronized lyrics with music playback. Features include real-time lyrics display and music controls.
-
-**GitHub**: [LyricsMusicAM](https://github.com/ucupp19/LyricsMusicAM)
-
-### 3. Discord Bot
-A feature-rich Discord bot with various utilities and entertainment features. Includes moderation tools, music playback, and interactive commands.
-
-**GitHub**: [MALAZ-BOTT](https://github.com/ucupp19/MALAZ-BOTT)
-
-## 🏆 Certifications
-
-- **Dicoding Python** - Python Programming Certification
-- **JavaScript Freecodecamp** - JavaScript Algorithms and Data Structures
-- **Responsive Web Design Freecodecamp** - Responsive Web Design Certification
-- **Networking Basic Cisco** - Cisco Networking Fundamentals
-- **Networking Device Cisco** - Cisco Device Configuration
-
-## 🎨 Customization
-
-### Personal Information
-
-Update your personal information in the respective components:
-
-- **Hero.tsx** - Main introduction and call-to-action
-- **About.tsx** - Personal background and skills
-- **Projects.tsx** - Your projects and work
-- **Certificates.tsx** - Your certifications
-- **Contact.tsx** - Contact information and form
-
-### Styling
-
-The project uses Tailwind CSS for styling. You can customize:
-
-- Colors in `tailwind.config.js`
-- Global styles in `src/index.css`
-- Component-specific styles in each component
-
-### Animations
-
-Customize animations using:
-
-- **Framer Motion** - For component animations
-- **GSAP** - For complex timeline animations
-- **CSS Transitions** - For simple hover effects
-- **Custom Components** - SplitText, Typewriter, ScrollReveal, TrueFocus
-
-## 📝 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Build and preview production build
-- `npm run lint` - Run ESLint
-- `npm run preview` - Preview production build
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env` file for environment-specific configuration:
-
-```env
-VITE_APP_TITLE=Your Portfolio Title
-VITE_APP_DESCRIPTION=Your portfolio description
-```
-
-### Build Configuration
-
-Modify `vite.config.ts` for build-specific settings:
-
-```typescript
-export default defineConfig({
-  plugins: [react()],
-  build: {
-    outDir: 'dist',
-    sourcemap: false,
-  },
-})
-```
-
-## 🚀 Performance
-
-The portfolio is optimized for performance with:
-
-- **Code Splitting** - Automatic code splitting with Vite
-- **Image Optimization** - Optimized images and lazy loading
-- **Caching** - Proper cache headers for static assets
-- **Compression** - Gzip compression enabled
-- **Minification** - Minified CSS and JavaScript
-
-## 📱 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [React](https://reactjs.org/) - UI library
-- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
-- [Framer Motion](https://www.framer.com/motion/) - Animation library
-- [GSAP](https://greensock.com/gsap/) - Animation library
-- [React Icons](https://react-icons.github.io/react-icons/) - Icon library
-- [Vite](https://vitejs.dev/) - Build tool
-
-## 📞 Contact
-
-- **Name**: Afrizz
-- **Email**: yusufafaris@gmail.com
-- **GitHub**: [github.com/ucupp19](https://github.com/ucupp19)
-- **Instagram**: [@afrizzz19](https://www.instagram.com/afrizzz19/)
-
----
-
-⭐ If you found this portfolio helpful, please give it a star!
+Licensed under the MIT License. See [LICENSE](LICENSE).
