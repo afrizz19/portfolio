@@ -128,43 +128,11 @@ const StatusBarMedia = ({ project }: { project: ProjectItem }) => {
   );
 };
 
-const SafeProjectImage = ({
-  project,
-  className,
-}: {
-  project: ProjectItem;
-  className: string;
-}) => {
-  const [failed, setFailed] = useState(false);
-  if (!project.image) return null;
-
-  if (failed) {
-    return (
-      <div className="flex h-full min-h-36 items-center justify-center rounded border border-[#272b36] bg-[#0a0b0e] p-4 text-center text-sm text-[#a1a8b8]">
-        Preview unavailable. Check the repository for screenshots.
-      </div>
-    );
-  }
-
-  return (
-    <img
-      src={assetUrl(project.image.path)}
-      width={project.image.width}
-      height={project.image.height}
-      alt={project.image.alt}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className={className}
-    />
-  );
-};
-
 const FlagshipCard = ({ project }: { project: ProjectItem }) => (
   <motion.article
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.2 }}
-    transition={{ duration: 0.35, ease: 'easeOut' }}
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.25, ease: 'easeOut' }}
     className="grid grid-cols-1 gap-8 rounded-lg border border-[#272b36] bg-[#12141a] p-6 sm:p-8 lg:grid-cols-12 lg:items-stretch"
   >
     <div className="flex flex-col justify-between gap-6 lg:col-span-6">
@@ -225,15 +193,6 @@ const FeaturedCard = ({ project }: { project: ProjectItem }) => (
         {project.title}
       </h3>
 
-      {project.image && (
-        <div className="overflow-hidden rounded-md border border-[#272b36] bg-[#0a0b0e] p-3">
-          <SafeProjectImage
-            project={project}
-            className="h-auto w-full rounded object-contain"
-          />
-        </div>
-      )}
-
       <p className="text-sm leading-relaxed text-[#a1a8b8] sm:text-base">{project.summary}</p>
 
       {project.highlights && (
@@ -257,22 +216,12 @@ const FeaturedCard = ({ project }: { project: ProjectItem }) => (
 
 const ArchiveRow = ({ project }: { project: ProjectItem }) => (
   <article className="flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between">
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-      {project.image && (
-        <div className="w-full shrink-0 overflow-hidden rounded border border-[#272b36] bg-[#12141a] sm:w-44">
-          <SafeProjectImage
-            project={project}
-            className="aspect-video h-auto w-full object-cover"
-          />
-        </div>
-      )}
-      <div className="min-w-0">
-        <span className="font-mono text-xs text-[#a1a8b8]">{project.category}</span>
-        <h3 className="mt-1 font-display text-lg font-bold text-[#f3f4f6]">{project.title}</h3>
-        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#a1a8b8]">{project.summary}</p>
-        <div className="mt-3">
-          <StackList stack={project.stack} />
-        </div>
+    <div className="min-w-0">
+      <span className="font-mono text-xs text-[#a1a8b8]">{project.category}</span>
+      <h3 className="mt-1 font-display text-lg font-bold text-[#f3f4f6]">{project.title}</h3>
+      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#a1a8b8]">{project.summary}</p>
+      <div className="mt-3">
+        <StackList stack={project.stack} />
       </div>
     </div>
 
@@ -376,7 +325,15 @@ const Projects = () => {
             )}
 
             {featured.length > 0 && (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div
+                className={
+                  featured.length === 3
+                    ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'
+                    : featured.length === 2
+                      ? 'grid grid-cols-1 gap-6 md:grid-cols-2'
+                      : 'grid grid-cols-1 gap-6'
+                }
+              >
                 {featured.map((project) => (
                   <FeaturedCard key={project.id} project={project} />
                 ))}

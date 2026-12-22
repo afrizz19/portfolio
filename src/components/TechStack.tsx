@@ -3,7 +3,6 @@ import { FaWindows } from 'react-icons/fa';
 import {
   SiAndroid,
   SiCss3,
-  SiDiscord,
   SiDocker,
   SiElectron,
   SiGit,
@@ -53,7 +52,6 @@ const ICON_MAP: Record<string, ReactNode> = {
   bash: <SiGnubash aria-hidden="true" className="h-4 w-4" />,
   git: <SiGit aria-hidden="true" className="h-4 w-4" />,
   githubactions: <SiGithubactions aria-hidden="true" className="h-4 w-4" />,
-  discord: <SiDiscord aria-hidden="true" className="h-4 w-4" />,
 };
 
 const TechStack = () => {

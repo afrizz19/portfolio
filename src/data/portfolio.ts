@@ -46,7 +46,6 @@ export interface ProjectItem {
   metrics?: ProjectMetric[];
   metricsNote?: string;
   highlights?: string[];
-  image?: ProjectImage;
   animatedImage?: ProjectImage;
   staticFallbackImage?: ProjectImage;
 }
@@ -217,28 +216,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'spicetify-android',
-    title: 'Spicetify for Android',
-    category: 'Android',
-    tier: 'featured',
-    summary:
-      'Native Android companion inspired by desktop Spicetify. Parses color.ini themes into Material 3 and browses the Spicetify Marketplace while controlling unmodified Spotify through the official Spotify Web API.',
-    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Spotify Web API'],
-    image: {
-      path: 'projects/spicetify-android.png',
-      width: 2204,
-      height: 668,
-      alt: 'Screens from Spicetify for Android showing themed player and marketplace views',
-    },
-    links: [
-      {
-        label: 'Source Code',
-        href: 'https://github.com/afrizz19/spicetify-android',
-        variant: 'primary',
-      },
-    ],
-  },
-  {
     id: 'taskbar-lyrics',
     title: 'Taskbar Lyrics',
     category: 'Desktop',
@@ -319,38 +296,10 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Browser-based lyrics visualizer built for local experimentation with synchronized playback cues.',
     stack: ['TypeScript', 'React'],
-    image: {
-      path: 'projects/LyricsVisualizer.png',
-      width: 1919,
-      height: 1079,
-      alt: 'Screenshot of the Lyrics Visualizer web interface',
-    },
     links: [
       {
         label: 'Source Code',
         href: 'https://github.com/afrizz19/lyrics-visualizer',
-        variant: 'secondary',
-      },
-    ],
-  },
-  {
-    id: 'malaz-bott',
-    title: 'MALAZ-BOTT',
-    category: 'Web',
-    tier: 'archive',
-    summary:
-      'Discord bot built with discord.js featuring autoplay music playback, moderation utilities, and interactive commands.',
-    stack: ['JavaScript', 'Node.js', 'discord.js'],
-    image: {
-      path: 'projects/DiscordBot.png',
-      width: 1919,
-      height: 1079,
-      alt: 'Screenshot of MALAZ-BOTT commands and playback output in Discord',
-    },
-    links: [
-      {
-        label: 'Source Code',
-        href: 'https://github.com/afrizz19/MALAZ-BOTT',
         variant: 'secondary',
       },
     ],
@@ -396,7 +345,7 @@ export const TECH_GROUPS: TechGroup[] = [
   },
   {
     category: 'Infrastructure & Tooling',
-    description: 'Build automation, hosting, containers, and bot tooling.',
+    description: 'Build automation, hosting, and containerized environments.',
     items: [
       { name: 'Docker', iconKey: 'docker' },
       { name: 'Nginx', iconKey: 'nginx' },
@@ -404,7 +353,6 @@ export const TECH_GROUPS: TechGroup[] = [
       { name: 'Bash', iconKey: 'bash' },
       { name: 'Git', iconKey: 'git' },
       { name: 'GitHub Actions', iconKey: 'githubactions' },
-      { name: 'discord.js', iconKey: 'discord' },
     ],
   },
 ];

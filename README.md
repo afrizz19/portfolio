@@ -6,7 +6,7 @@ Live site: [https://afrizz19.github.io/portfolio/](https://afrizz19.github.io/po
 
 ## Highlights
 
-- **Flagship and featured projects**: Docs View, Status Bar Lyric, Spicetify for Android, Taskbar Lyrics, Lyrics On Wallpaper, Money Tracker, Lyrics Visualizer, and MALAZ-BOTT.
+- **Flagship, featured, and earlier projects**: Docs View, Status Bar Lyric, Taskbar Lyrics, Lyrics On Wallpaper, Money Tracker, and Lyrics Visualizer.
 - **Category filtering**: Filter projects across Android, Desktop, and Web with live counts.
 - **Accessible media and certificate previews**: Pause/Play control for animated GIFs (honoring `prefers-reduced-motion`) and a keyboard-accessible lightbox for all five certificates (Dicoding, freeCodeCamp, Cisco Networking Academy).
 - **Direct contact controls**: `mailto:` action, copy-to-clipboard buttons for email and Discord handle, and links to GitHub, LinkedIn, Instagram, Threads, and Saweria.

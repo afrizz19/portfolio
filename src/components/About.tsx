@@ -27,8 +27,8 @@ const About = () => {
           <div className="space-y-4 text-base leading-relaxed text-[#f3f4f6]/90 sm:text-lg">
             <p>
               I like building practical tools I actually run on my own phone and laptop. That
-              started with web apps and Discord bots, then pushed into Windows desktop overlays,
-              Android SystemUI hooks, and Rust cores bridged into Kotlin.
+              started with web apps, then pushed into Windows desktop overlays, Android SystemUI
+              hooks, and Rust cores bridged into Kotlin.
             </p>
             <p className="text-[#a1a8b8]">
               Most of my recent work sits around two areas: real-time synced lyrics across Android

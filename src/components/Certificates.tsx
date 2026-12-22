@@ -7,6 +7,7 @@ import { assetUrl } from '../utils/asset';
 const Certificates = () => {
   const [selected, setSelected] = useState<CertificateItem | null>(null);
   const [imageState, setImageState] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -33,13 +34,52 @@ const Certificates = () => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         closeModal();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        const focusables = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+
+        if (focusables.length <= 1) {
+          event.preventDefault();
+          (focusables[0] ?? dialog).focus();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey && (active === first || !dialog.contains(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    const handleFocusIn = (event: FocusEvent) => {
+      const dialog = dialogRef.current;
+      if (dialog && !dialog.contains(event.target as Node)) {
+        (closeButtonRef.current ?? dialog).focus();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('focusin', handleFocusIn);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusin', handleFocusIn);
     };
   }, [selected]);
 
@@ -107,6 +147,8 @@ const Certificates = () => {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0b0e]/90 p-4 sm:p-6"
         >
           <div
+            ref={dialogRef}
+            tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
             className="flex max-h-[90svh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#272b36] bg-[#12141a]"
           >
